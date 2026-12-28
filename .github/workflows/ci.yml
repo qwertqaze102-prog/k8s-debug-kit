@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: pip install pytest pyyaml ruff
+      - name: Shellcheck scripts
+        run: shellcheck kdiag.sh
+      - name: Lint and test manifest checker
+        run: |
+          ruff check --select E9,F63,F7,F82 check_manifests.py tests
+          python -m pytest -q
+      - name: Smoke check sample manifests
+        run: python check_manifests.py examples/good.yaml
