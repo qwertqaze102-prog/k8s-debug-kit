@@ -27,3 +27,17 @@ def test_cli_exit_codes(capsys):
     assert main(["check_manifests.py", str(EXAMPLES / "bad.yaml")]) == 1
     out = capsys.readouterr().out
     assert "FAIL:" in out
+
+
+def test_non_workload_and_empty_yaml_ignored(tmp_path):
+    cm = tmp_path / "config.yaml"
+    cm.write_text("---\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app-cfg\ndata:\n  k: v\n", encoding="utf-8")
+    assert check_file(cm) == []
+
+    empty = tmp_path / "empty.yaml"
+    empty.write_text("---\n", encoding="utf-8")
+    assert check_file(empty) == []
+
+
+def test_missing_file_returns_nonzero():
+    assert main(["check_manifests.py", "does-not-exist.yaml"]) == 2
