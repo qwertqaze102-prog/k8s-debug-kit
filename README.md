@@ -4,6 +4,8 @@
 
 Two small tools I keep around for Kubernetes incidents and manifest reviews:
 
+![k8s-debug-kit preview](assets/kdiag-preview.svg)
+
 - **`kdiag.sh`** — grabs pods, events, services/endpoints/ingress, NetworkPolicies, `kubectl top`, node status, and (optionally) describe + current/previous container logs into one `.tar.gz` bundle.
 - **`check_manifests.py`** — fast offline check for Deployment/StatefulSet/DaemonSet YAML before pushing: catches `:latest` or untagged images, missing requests/limits, missing `readinessProbe`, privileged containers, and missing `runAsNonRoot`.
 

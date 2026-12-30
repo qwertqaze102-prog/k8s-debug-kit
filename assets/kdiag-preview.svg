@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 200" width="820" height="200" role="img" aria-label="k8s-debug-kit workflow">
+  <rect width="820" height="200" rx="10" fill="#0b1120"/>
+  <rect width="820" height="30" rx="10" fill="#1e293b"/>
+  <circle cx="18" cy="15" r="5" fill="#ef4444"/><circle cx="36" cy="15" r="5" fill="#f59e0b"/><circle cx="54" cy="15" r="5" fill="#22c55e"/>
+  <text x="74" y="19" fill="#94a3b8" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">k8s-debug-kit · kdiag.sh &amp; check_manifests.py</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">
+    <text x="20" y="60" fill="#38bdf8">$ ./kdiag.sh -n prod -l app=api</text>
+    <text x="20" y="84" fill="#cbd5e1">[+] Collected pod status, events, endpoints, NetworkPolicies</text>
+    <text x="20" y="104" fill="#cbd5e1">[+] Saved current + --previous container logs</text>
+    <text x="20" y="124" fill="#4ade80">[+] Bundle written: kdiag-prod-20261230.tar.gz</text>
+    <text x="20" y="154" fill="#38bdf8">$ python3 check_manifests.py k8s/</text>
+    <text x="20" y="176" fill="#4ade80">[OK] 0 :latest tags · 0 privileged pods · probes &amp; limits present</text>
+  </g>
+</svg>
